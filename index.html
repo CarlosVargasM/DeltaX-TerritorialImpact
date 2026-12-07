@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeltaX | Impacto territorial</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.mjs"></script>
+</head>
+<body data-project="TerritorialImpact" data-columns="comunidad,productores,hogares,valor_agricola,valor_productores">
+<main>
+<header><img class="torogoz" src="torogoz.png" alt="Torogoz DeltaX"><div class="brand">Delta<span>X</span></div><h1>Impacto territorial</h1></header>
+<form>
+<p>Conteos sin duplicados entre comunidades. Valores en moneda local.</p>
+<div class="controls">
+<label>País<select id="country"><option>El Salvador</option><option>República Dominicana</option><option>Perú</option></select></label>
+<label>Archivo de campo<input type="file" id="file" accept=".csv,text/csv" required></label>
+<button>Analizar</button>
+</div>
+<p>CSV UTF-8 separado por comas, con punto decimal. Encabezados <code>comunidad,productores,hogares,valor_agricola,valor_productores</code>.</p>
+</form>
+<section aria-label="Resultados">
+<output aria-live="polite">Selecciona un archivo para comenzar.</output>
+<div class="scroll"><table hidden><thead></thead><tbody></tbody></table></div>
+<p><button id="download" disabled>Exportar resultados CSV</button></p>
+</section>
+</main>
+</body>
+</html>
